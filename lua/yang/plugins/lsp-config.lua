@@ -96,6 +96,7 @@ return {
                         },
                         { "<leader>cr", vim.lsp.buf.rename, desc = "Smart rename", buffer = buf },
                         { "<leader>l", group = "Lsp related", buffer = buf },
+                        { "<leader>lb", ":Telescope lsp_document_symbols<CR>", desc = "Show document symbols", buffer = buf },
                         { "<leader>lc", ":Telescope lsp_incoming_calls<CR>", desc = "Show incoming calls", buffer = buf },
                         { "<leader>ld", ":Telescope lsp_definitions<CR>", desc = "Show lsp definitions", buffer = buf },
                         { "<leader>li", ":Telescope lsp_implementations<CR>", desc = "Show lsp implementations", buffer = buf },
