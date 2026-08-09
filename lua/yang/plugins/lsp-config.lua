@@ -106,6 +106,15 @@ return {
                         { "<leader>lt", ":Telescope lsp_type_definitions<CR>", desc = "Show lsp type definitions", buffer = buf },
                         { "<leader>lw", ":Telescope lsp_workspace_symbols<CR>", desc = "Show workspace symbols", buffer = buf },
                     })
+
+                    -- clangd-only: commands created by nvim-lspconfig's clangd on_attach
+                    local client = vim.lsp.get_client_by_id(args.data.client_id)
+                    if client and client.name == "clangd" then
+                        wk.add({
+                            { "<leader>lh", ":LspClangdSwitchSourceHeader<CR>", desc = "Switch source/header", buffer = buf },
+                            { "<leader>lm", ":LspClangdShowSymbolInfo<CR>", desc = "Show symbol info", buffer = buf },
+                        })
+                    end
                 end,
             })
         end,
