@@ -3,35 +3,28 @@ return {
 	---@module 'oil'
 	---@type oil.SetupOpts
 	opts = {
-		default_file_explorer = false,
-	},
-	-- Optional dependencies
-	dependencies = { { "nvim-mini/mini.icons", opts = {} } },
-	-- dependencies = { "nvim-tree/nvim-web-devicons" }, -- use if you prefer nvim-web-devicons
-	-- Lazy loading is not recommended because it is very tricky to make it work correctly in all situations.
-	lazy = false,
-	keys = {
-		{
-			"<leader>o",
-			function()
-				if vim.bo.filetype == "NvimTree" then
-					local target
-					for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
-						local buf = vim.api.nvim_win_get_buf(win)
-						if vim.bo[buf].filetype ~= "NvimTree" then
-							target = win
-							break
-						end
-					end
-					if target then
-						vim.api.nvim_set_current_win(target)
-					else
-						vim.cmd("vsplit")
-					end
-				end
-				vim.cmd("Oil")
-			end,
-			desc = "Open Oil",
+		default_file_explorer = true, -- takes over netrw, e.g. `nvim .`
+		win_options = { signcolumn = "yes:2" }, -- room for oil-git-status (index + worktree)
+		keymaps = { -- leave these to vim-tmux-navigator
+			["<C-h>"] = false,
+			["<C-l>"] = false,
 		},
 	},
+	dependencies = {
+		{ "nvim-mini/mini.icons", opts = {} },
+		"refractalize/oil-git-status.nvim", -- setup() below; needs oil.setup() to have run
+	},
+	-- Lazy loading is not recommended because it is very tricky to make it work correctly in all situations.
+	lazy = false,
+	config = function(_, opts)
+		require("oil").setup(opts)
+		require("oil-git-status").setup()
+		require("which-key").add({
+			{ "<leader>e", group = "File explorer" },
+			{ "<leader>ec", function() require("oil").close() end, desc = "Close oil" },
+			{ "<leader>ee", "<cmd>Oil<cr>", desc = "Open parent dir (cursor on current file)" },
+			{ "<leader>et", function() require("oil").toggle_float() end, desc = "Toggle floating explorer" },
+			{ "<leader>o", "<cmd>Oil<cr>", desc = "Open Oil" },
+		})
+	end,
 }
