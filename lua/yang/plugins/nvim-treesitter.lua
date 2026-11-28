@@ -20,6 +20,7 @@ return {
                 "dockerfile",
                 "c",
                 "cpp",
+                "rust",
                 "cmake",
                 "proto",
                 "markdown",

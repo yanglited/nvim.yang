@@ -23,6 +23,7 @@ return {
                     "dockerls",
                     "docker_compose_language_service",
                     "pyright",
+                    "rust_analyzer",
                     "ts_ls",
                     "texlab",
                 },
