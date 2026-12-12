@@ -26,3 +26,10 @@ autocmd("StdinReadPost", {
     vim.bo.modified = false
   end,
 })
+
+-- When the terminal resizes (e.g. a zellij/tmux pane opens beside nvim),
+-- share the new width across splits instead of squeezing the last one to nothing
+autocmd("VimResized", {
+  group = augroup("EqualizeSplitsOnResize", {}),
+  command = "wincmd =",
+})
