@@ -46,6 +46,10 @@ local function pick_open_chat()
 	end)
 end
 
+-- Learning workflow: write `// Q: ...` comments, then have them answered in place.
+local ANSWER_QUESTIONS_PROMPT = "Answer every unanswered 'Q:' comment with an 'A:' comment"
+	.. " directly below it, in this file's comment syntax. Be concise. Do not change any code."
+
 return {
 	"olimorris/codecompanion.nvim",
 	version = "^20.0.0",
@@ -60,10 +64,14 @@ return {
 		{ "<leader>al", pick_open_chat, desc = "List open agent chats" },
 		{ "<leader>ap","<cmd>CodeCompanionActions<cr>", mode = { "n", "v" }, desc = "Agent action palette" },
 		{ "<leader>as", "<cmd>CodeCompanionChat Add<cr>", mode = "v", desc = "Send selection to agent chat" },
+		-- `:` rather than <cmd> so a visual selection passes its range.
+		{ "<leader>ai", ":CodeCompanion<cr>", mode = { "n", "v" }, desc = "Ask agent inline (edits buffer)" },
+		{ "<leader>aQ", ":CodeCompanion " .. ANSWER_QUESTIONS_PROMPT .. "<cr>", desc = "Answer // Q: comments in buffer" },
 	},
 	opts = {
 		interactions = {
 			chat = { adapter = "claude_code", keymaps = chat_keymaps },
+			inline = { adapter = "claude_code" },
 			shared = { keymaps = diff_keymaps },
 		},
 	},
